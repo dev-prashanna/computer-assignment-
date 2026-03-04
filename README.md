@@ -1,39 +1,132 @@
-# computer-assignment-
+ FocusFlow
+A Web-Based Personal Productivity Management System
 
-This code implements a fully featured, high-end task management web application designed with both aesthetic sophistication and functional depth in mind. It is not a basic to-do list; it is a production-grade single-page application (SPA) written entirely in vanilla HTML, CSS, and JavaScript, showcasing what is possible without external frameworks.
-
-At a structural level, the application follows a component-oriented architecture. The HTML defines semantic sections such as input, filters, statistics, task list, and modals, while the CSS delivers a modern glassmorphism UI using gradients, blur effects, shadows, and smooth animations. The JavaScript encapsulates all logic inside a single TaskFlowApp class, which is a clean example of object-oriented front-end design without React or Vue.
-
-From a functionality perspective, the app supports task creation, editing, duplication, deletion, completion toggling, and bulk operations. Each task is treated as a structured object containing metadata such as priority, category, due date, timestamps, and completion state. This mirrors how real-world productivity systems and backend APIs model data. Tasks are dynamically rendered using template literals, enabling efficient UI updates without page reloads.
-
-Filtering and search are implemented through multi-dimensional constraint application. Tasks can be filtered simultaneously by status, priority, category, and text query. Internally, this is handled through chained functional transformations (filter, sort), demonstrating clean algorithmic thinking. Sorting is priority-aware, ensuring high-impact tasks surface first, which reflects decision-theoretic prioritization rather than naive chronological ordering.
-
-The application also computes real-time analytics, including total tasks, completed tasks, pending tasks, and a productivity score. These metrics are visually reinforced through a dynamic progress bar whose color adapts based on performance thresholds. This introduces a subtle behavioral feedback loop, a concept often discussed in human-computer interaction and productivity research.
-
-Advanced UX features elevate the system further: keyboard shortcuts for power users, animated notifications, empty-state intelligence, overdue task detection, and modal-based editing. The UI reacts intelligently to user context, which is a hallmark of professional-grade interfaces. Animations are used purposefully to reinforce state transitions rather than for decoration alone.
-
-From a software engineering standpoint, the code demonstrates separation of concerns, defensive programming (input sanitization via HTML escaping), extensibility (export/import hooks), and maintainability. While persistence is currently simulated in memory, the architecture is clearly designed to support localStorage, IndexedDB, or a backend REST API with minimal refactoring.
-
-In essence, this project is a showcase of modern front-end engineering principles implemented without frameworks, making it ideal for learning core web fundamentals at a deep level. It reflects strong UI/UX sensibility, structured logic, and scalability awareness—qualities expected in real startup-grade or hackathon-winning applications.
+A fully offline, multi-user productivity web application built with pure HTML5, CSS3, PHP 8.0, vanilla JavaScript, and MySQL — no frameworks, no internet required.
 
 
+📌 Overview
+FocusFlow is a lightweight personal productivity system developed as a mini project for the Department of Computer Science at St. Xavier's College, Kathmandu, Nepal. It brings eight powerful productivity modules together in one clean, dark-themed interface — all running locally on your machine via XAMPP.
 
-At a practical level, it is meant to capture, organize, prioritize, and execute work in a way that mirrors how high-performing individuals manage cognitive load. Instead of dumping tasks linearly, the app forces structure: every task can carry priority (urgency), category (context), due date (time constraint), and completion state (progress signal). This transforms raw intentions into actionable units.
+✨ Features
+ModuleDescription✅ Task ManagerCreate, edit, complete, and delete tasks with priorities, categories, subtasks, due dates, and recurring schedules📅 CalendarMonthly calendar with per-day task assignment and completion tracking📝 NotesFreeform note-taking with automatic timestamping🔥 Habit TrackerDaily habit logging with streak tracking and 7-day visual history⏱️ Pomodoro TimerConfigurable 25/5/15 minute focus and break timer with browser notifications🎵 Focus MusicSix real-time ambient sounds generated via Web Audio API — no audio files needed🚫 Distraction BlockerFocus session countdown with hosts-file-based website blocking instructions🏆 Statistics & RewardsPoints, 10 levels, 10 badges, productivity charts, habit heatmap, and weekly review
 
-In real-world usage, this application can act as a daily execution dashboard. A student can use it to manage assignments, exam preparation, and learning goals; a professional can track deliverables, deadlines, and follow-ups; a builder or researcher can break large objectives into prioritized micro-tasks. The statistics bar and productivity score give immediate feedback on execution efficiency, which helps users self-regulate their workflow instead of operating blindly.
+🛠️ Tech Stack
+TechnologyVersionPurposePHP8.0Server-side scripting and backend logicMySQL8.0Relational database managementHTML55Page structure and semanticsCSS33Styling, animations, dark themeJavaScriptES6+Client-side interactivity and AJAXXAMPP8.xLocal Apache + MySQL + PHP serverWeb Audio APINativeReal-time ambient sound synthesis
 
-The filtering and search system enables context switching without mental overhead. For example, a user can instantly isolate high-priority work tasks due today, or review only completed tasks to audit progress. This mirrors how serious productivity systems like GTD (Getting Things Done) or OKR tracking tools operate, but in a lightweight, browser-based form.
+📁 Project Structure
+htdocs/productivity_app/
+│
+├── schema.sql        # Full database schema (run once in phpMyAdmin)
+├── db.php            # PDO database connection helper
+├── auth.php          # Session management and login/logout helpers
+├── rewards.php       # Points, badges, streak, and level logic
+├── index.php         # Login and registration page
+├── dashboard.php     # Main application (all 8 modules)
+├── api.php           # JSON API endpoint for all AJAX requests
+├── logout.php        # Session destroy and redirect
+└── blocker.txt       # Hosts file entries for manual site blocking
 
-The application also serves as a habit-reinforcement and motivation tool. Visual progress indicators, completion animations, and notifications exploit positive reinforcement loops. This is not accidental: such feedback mechanisms are known to increase task completion rates by rewarding micro-successes, a principle widely used in behavioral design.
+⚙️ Installation and Setup
+Prerequisites
 
-From a technical and educational perspective, the application itself can be used as a foundation platform. It can be extended into:
+XAMPP (version 8.x or higher)
+A modern web browser (Chrome 90+, Firefox 88+, Edge 90+)
 
-a local offline task manager using localStorage or IndexedDB,
+Steps
+1. Clone the repository
+bashgit clone https://github.com/your-username/focusflow.git
+2. Move to XAMPP's htdocs folder
+bash# Windows
+mv focusflow C:/xampp/htdocs/productivity_app
 
-a cloud-synced productivity app backed by a database and authentication,
+# macOS / Linux
+mv focusflow /opt/lampp/htdocs/productivity_app
+```
 
-an AI-assisted planner that suggests priorities or predicts task completion time,
+**3. Start XAMPP**
+- Open the XAMPP Control Panel
+- Start **Apache** and **MySQL**
 
-a project-tracking tool for teams by adding user roles and shared task lists.
+**4. Set up the database**
+- Open your browser and go to `http://localhost/phpmyadmin`
+- Create a new database named `productivity_app`
+- Click **Import** and select `schema.sql`
+- Click **Go**
 
-In short, the application is designed to externalize thinking. It reduces mental clutter, enforces prioritization, tracks progress quantitatively, and supports disciplined execution. Its real value is not the UI—it is how it converts goals into measurable, manageable actions in a single, coherent system.
+**5. Run the application**
+- Open your browser and go to:
+```
+http://localhost/productivity_app/
+
+Register a new account and start using FocusFlow!
+
+
+🔐 Security Features
+
+🔒 bcrypt password hashing — passwords are never stored in plain text
+🛡️ PDO prepared statements — full protection against SQL injection
+🔑 Session-based authentication — every protected page checks for a valid login
+🧹 XSS prevention — all user-generated content is escaped before rendering
+👤 User data isolation — every query filters by user_id, preventing cross-account data access
+
+
+🗄️ Database Schema
+The application uses 12 normalised tables (3NF):
+users · todos · subtasks · calendar_tasks · daily_goals · notes · habits · habit_logs · point_log · badges · productivity_log · focus_sessions
+
+🏅 Gamification System
+ElementDetailsPointsEarned by completing tasks, logging habits, and finishing focus sessionsLevels10 progression levels based on total points accumulatedBadges10 unique badges unlocked by specific achievementsPenaltiesPoints deducted for breaking habit streaks
+
+📋 Requirements
+Hardware
+
+Processor: Intel Core i3 or equivalent
+RAM: 2 GB minimum, 4 GB recommended
+Storage: 100 MB for XAMPP and project files
+
+Software
+
+Windows 10/11, macOS 10.15+, or Ubuntu 20.04+
+XAMPP 8.x
+Chrome 90+, Firefox 88+, or Edge 90+
+
+
+🚀 Future Improvements
+
+ Mobile responsive design
+ Email and SMS deadline reminders
+ Drag-and-drop task reordering
+ Progressive Web App (PWA) support
+ CSV / PDF data export
+ Dark / Light theme toggle
+ Automated distraction blocking via desktop companion app
+ Social leaderboard
+ PHPUnit automated testing
+ RESTful API refactoring
+
+
+👨‍💻 Author
+Prashanna Tiwari
+Roll No. 931
+Department of Computer Science
+St. Xavier's College, Kathmandu, Nepal
+
+👩‍🏫 Supervisor
+Mrs. Jamuna Maharjan
+Lecturer, Department of Computer Science
+St. Xavier's College, Kathmandu, Nepal
+
+📚 References
+
+PHP Group — PHP 8.0 Manual
+MySQL AB — MySQL 8.0 Reference Manual
+Apache Friends — XAMPP
+Mozilla Developer Network — MDN Web Docs
+Mozilla Developer Network — Web Audio API
+F. Cirillo — The Pomodoro Technique, Currency, 2018
+OWASP Foundation — SQL Injection Prevention
+OWASP Foundation — XSS Prevention
+
+
+📄 License
+This project was developed for academic purposes at St. Xavier's College, Kathmandu, Nepal. Not intended for commercial use.
